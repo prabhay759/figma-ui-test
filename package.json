@@ -1,10 +1,10 @@
 {
-  "name": "figma-uitest",
+  "name": "figma-ui-test",
   "version": "1.0.0",
   "description": "CLI tool for UI/UX testing against Figma designs using MCP and Claude AI",
   "main": "dist/index.js",
   "bin": {
-    "figma-uitest": "./dist/index.js"
+    "figma-ui-test": "./dist/index.js"
   },
   "scripts": {
     "build": "tsc",

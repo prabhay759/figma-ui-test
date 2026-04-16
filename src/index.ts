@@ -16,7 +16,7 @@ function printBanner(): void {
   ██╔══╝  ██║██║   ██║██║╚██╔╝██║██╔══██║
   ██║     ██║╚██████╔╝██║ ╚═╝ ██║██║  ██║
   ╚═╝     ╚═╝ ╚═════╝ ╚═╝     ╚═╝╚═╝  ╚═╝`));
-  console.log(chalk.dim('  figma-uitest — UI/UX testing powered by Figma MCP + Claude AI\n'));
+  console.log(chalk.dim('  figma-ui-test — UI/UX testing powered by Figma MCP + Claude AI\n'));
 }
 
 // ─── CLI Setup ────────────────────────────────────────────────────────────────
@@ -24,7 +24,7 @@ function printBanner(): void {
 const program = new Command();
 
 program
-  .name('figma-uitest')
+  .name('figma-ui-test')
   .description('UI/UX testing against Figma designs using MCP and Claude AI')
   .version('1.0.0')
   .addHelpText('before', () => {

@@ -1,11 +1,11 @@
-# figma-uitest
+# figma-ui-test
 
 > **UI/UX testing CLI — powered by Figma MCP + Claude AI**
 
 Compare your Figma designs to live frontend applications. Get a component-by-component analysis with WCAG accessibility checks, design token validation, and a polished HTML report — all from your terminal or CI/CD pipeline.
 
 ```bash
-npx figma-uitest compare \
+npx figma-ui-test compare \
   --figma-url "https://www.figma.com/file/ABC123/MyApp?node-id=1-2" \
   --app-url "https://myapp.com"
 ```
@@ -16,7 +16,7 @@ npx figma-uitest compare \
 
 ## What it does
 
-`figma-uitest` connects to your Figma file via the **Model Context Protocol (MCP)**, pulls every component in a frame, and uses **Claude AI** to analyze:
+`figma-ui-test` connects to your Figma file via the **Model Context Protocol (MCP)**, pulls every component in a frame, and uses **Claude AI** to analyze:
 
 - Spacing, sizing, and layout differences
 - Typography drift (font family, weight, size, line-height)
@@ -33,13 +33,13 @@ All results are written to a single **self-contained HTML report** you can open 
 
 ```bash
 # Zero-install — run directly with npx
-npx figma-uitest compare --figma-url <url>
+npx figma-ui-test compare --figma-url <url>
 
 # Or install globally
-npm install -g figma-uitest
+npm install -g figma-ui-test
 
 # Or as a dev dependency in your project
-npm install --save-dev figma-uitest
+npm install --save-dev figma-ui-test
 ```
 
 ---
@@ -64,7 +64,7 @@ export ANTHROPIC_API_KEY=sk-ant-xxxxxxxxxxxxxxxx
 ### `compare` — Design vs Live App
 
 ```bash
-figma-uitest compare \
+figma-ui-test compare \
   --figma-url "https://www.figma.com/file/ABC123/MyApp?node-id=1-2" \
   --app-url "https://myapp.com" \
   --output my-report.html
@@ -87,7 +87,7 @@ figma-uitest compare \
 Focused WCAG 2.1 audit of your Figma design. No live URL needed.
 
 ```bash
-figma-uitest a11y \
+figma-ui-test a11y \
   --figma-url "https://www.figma.com/file/ABC123/MyApp?node-id=1-2"
 ```
 
@@ -99,10 +99,10 @@ Checks: WCAG 1.4.3 (Contrast), 1.1.1 (Alt text), 2.4.7 (Focus visible), 1.4.11 (
 
 ```bash
 # Extract tokens from Figma
-figma-uitest tokens --figma-url "https://www.figma.com/file/ABC123"
+figma-ui-test tokens --figma-url "https://www.figma.com/file/ABC123"
 
 # Compare against your CSS variables
-figma-uitest tokens \
+figma-ui-test tokens \
   --figma-url "https://www.figma.com/file/ABC123" \
   --css ./src/styles/tokens.css
 ```
@@ -150,7 +150,7 @@ jobs:
           FIGMA_ACCESS_TOKEN: ${{ secrets.FIGMA_ACCESS_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
-          npx figma-uitest compare \
+          npx figma-ui-test compare \
             --figma-url "${{ vars.FIGMA_FRAME_URL }}" \
             --app-url "${{ vars.STAGING_URL }}" \
             --output uitest-report.html \
@@ -203,14 +203,14 @@ src/
 ## Development
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/figma-uitest.git
-cd figma-uitest
+git clone https://github.com/YOUR_USERNAME/figma-ui-test.git
+cd figma-ui-test
 npm install
 npm run build
 
 # Link locally for CLI testing
 npm link
-figma-uitest --help
+figma-ui-test --help
 ```
 
 ---
